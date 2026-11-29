@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe</title>
+  <style>
+    body { font: 18px system-ui, sans-serif; text-align: center; color: #18364a; }
+    main { margin: 3rem auto; }
+    #board { display: grid; grid-template-columns: repeat(3, 4rem); gap: 4px; justify-content: center; }
+    #board button { height: 4rem; font-size: 2rem; background: #eef6f4; border: 1px solid #779592; color: #18364a; }
+    button { cursor: pointer; }
+    #reset { margin: 1rem; padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tic-tac-toe</h1>
+    <p>BCA Semester 1 retrospective project</p>
+    <p id="status" aria-live="polite">X goes first. Pick a square.</p>
+    <div id="board"></div>
+    <button id="reset">New game</button>
+  </main>
+  <script>
+    const board = document.querySelector("#board");
+    const message = document.querySelector("#status");
+    const lines = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+    let player = "X";
+    let moves = 0;
+    let finished = false;
+
+    function play(square) {
+      if (finished || square.textContent) return;
+      square.textContent = player;
+      square.setAttribute("aria-label", square.getAttribute("aria-label") + ": " + player);
+      moves++;
+
+      for (const [a, b, c] of lines) {
+        const cells = board.children;
+        if (cells[a].textContent === player &&
+            cells[b].textContent === player &&
+            cells[c].textContent === player) {
+          message.textContent = player + " wins!";
+          finished = true;
+          return;
+        }
+      }
+      if (moves === 9) {
+        message.textContent = "It's a draw!";
+        finished = true;
+        return;
+      }
+      player = player === "X" ? "O" : "X";
+      message.textContent = player + "'s turn.";
+    }
+
+    function newGame() {
+      board.replaceChildren();
+      player = "X";
+      moves = 0;
+      finished = false;
+      message.textContent = "X goes first. Pick a square.";
+      for (let i = 1; i <= 9; i++) {
+        const square = document.createElement("button");
+        square.setAttribute("aria-label", "Square " + i);
+        square.onclick = () => play(square);
+        board.append(square);
+      }
+    }
+
+    document.querySelector("#reset").onclick = newGame;
+    newGame();
+  </script>
+</body>
+</html>
