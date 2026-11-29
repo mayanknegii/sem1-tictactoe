@@ -1,6 +1,6 @@
 # Tic-Tac-Toe
 
-A beginner-friendly web development project revisiting BCA Semester 1 fundamentals.
+A simple two-player Tic-Tac-Toe game built with HTML, CSS and JavaScript.
 
 ## Technologies
 - HTML
@@ -14,6 +14,3 @@ A beginner-friendly web development project revisiting BCA Semester 1 fundamenta
 
 ## How to run
 Open `index.html` in a web browser. No installation or dependencies required.
-
-## Project context
-This repository is a retrospective learning project, published in November 2026.
